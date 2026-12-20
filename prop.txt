@@ -1,0 +1,49 @@
+# Puzzle 1 - The Cake Thief
+# K_Name = True if the person is a Knight, False if a Knave.
+# C_Name = True if the person ate the cake.
+# ~ = NOT, | = OR. Each non-comment line is one CNF clause.
+
+# FACTS / CONDITIONS
+# Exactly one person ate the cake.
+C_Omar | C_Salma | C_Youssef | C_Laila | C_Nour
+~C_Omar | ~C_Salma
+~C_Omar | ~C_Youssef
+~C_Omar | ~C_Laila
+~C_Omar | ~C_Nour
+~C_Salma | ~C_Youssef
+~C_Salma | ~C_Laila
+~C_Salma | ~C_Nour
+~C_Youssef | ~C_Laila
+~C_Youssef | ~C_Nour
+~C_Laila | ~C_Nour
+
+# RULES
+# The person who ate the cake is a Knave.
+~C_Omar | ~K_Omar
+~C_Salma | ~K_Salma
+~C_Youssef | ~K_Youssef
+~C_Laila | ~K_Laila
+~C_Nour | ~K_Nour
+
+# Omar: Either Salma or I ate the cake.
+~K_Omar | C_Salma | C_Omar
+K_Omar | ~C_Salma
+K_Omar | ~C_Omar
+
+# Salma: Nour did not eat the cake.
+~K_Salma | ~C_Nour
+K_Salma | C_Nour
+
+# Youssef: Omar is a Knight.
+~K_Youssef | K_Omar
+~K_Omar | K_Youssef
+
+# Laila: Either I ate the cake or Salma is a Knight.
+~K_Laila | C_Laila | K_Salma
+K_Laila | ~C_Laila
+K_Laila | ~K_Salma
+
+# Nour: Youssef and Laila are not both Knights.
+~K_Nour | ~K_Youssef | ~K_Laila
+K_Nour | K_Youssef
+K_Nour | K_Laila
