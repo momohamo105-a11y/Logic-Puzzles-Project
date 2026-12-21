@@ -1,148 +1,45 @@
+# Puzzle 2: First-Order Logic
+# Constants start with uppercase letters. Variables use lowercase letters.
 
-============================================================
-1. PREDICATES
-============================================================
-
-Father(x, y)              x is the father of y.
-Brother(x, y)             x is a brother of y.
-PaternalUncle(x, y)       x is the paternal uncle of y.
-ClubMember(x)             x is a member of the robotics club.
-Project(x)                x is a project.
-HasProject(c, p)          club c has project p.
-WorksOn(x, p)             person x works on project p.
-Knows(x, s)               person x knows skill or programming language s.
-Sponsor(x, c)             person x is a sponsor of club c.
-
-Student(x)                x is a student.
-Passed(x, c)              person x has passed course c.
-Prerequisite(c1, c2)      course c1 is a prerequisite of course c2.
-CanRegister(x, c)         person x can register for course c.
-Eligible(x)               person x is eligible for academic advising.
-
-
-============================================================
-2. CONSTANTS
-============================================================
-
-Mahmoud
-Hassan
-Karim
-Ali
-Sara
-
-Chatbot
-Drone
-RoboticsClub
-Python
-Cpp
-
-CS101
-AI201
-Math201
-AI311
-
-
-============================================================
-3. FACTS
-============================================================
-
-[Family Facts]
-
+# FACTS
+# Family
 Father(Mahmoud, Hassan)
 Father(Mahmoud, Karim)
 Father(Hassan, Ali)
 Father(Karim, Sara)
 Brother(Hassan, Karim)
 
-
-[Robotics Club Facts]
-
+# Robotics club
 ClubMember(Ali)
 ClubMember(Sara)
-
 Project(Chatbot)
 Project(Drone)
-
 HasProject(RoboticsClub, Chatbot)
 HasProject(RoboticsClub, Drone)
-
 WorksOn(Ali, Drone)
 WorksOn(Sara, Chatbot)
 
-
-[Registration Facts]
-
+# Registration
 Student(Ali)
 Student(Sara)
-
 Passed(Ali, AI201)
 Passed(Ali, Math201)
 Passed(Sara, AI201)
-
 Prerequisite(CS101, AI201)
 Prerequisite(AI201, AI311)
 Prerequisite(Math201, AI311)
 
+# RULES
+# Family
+Brother(x, y) ==> Brother(y, x)
+(Brother(x, y) & Father(y, z)) ==> PaternalUncle(x, z)
 
-============================================================
-4. RULES
-============================================================
+# Robotics club
+WorksOn(x, Chatbot) ==> Knows(x, Python)
+WorksOn(x, Drone) ==> Knows(x, Cpp)
+(PaternalUncle(x, y) & ClubMember(y)) ==> Sponsor(x, RoboticsClub)
 
-[Family Rules]
-
-[Rule 1: Reciprocal Brother Relationship]
-
-forall x forall y
-(Brother(x, y) -> Brother(y, x))
-
-
-[Rule 2: Paternal Uncle Relationship]
-
-forall x forall y forall z
-((Brother(x, y) AND Father(y, z)) -> PaternalUncle(x, z))
-
-
-[Robotics Club Rules]
-
-[Rule 3: Chatbot and Python]
-
-forall x
-(WorksOn(x, Chatbot) -> Knows(x, Python))
-
-
-[Rule 4: Drone and C++]
-
-forall x
-(WorksOn(x, Drone) -> Knows(x, Cpp))
-
-
-[Rule 5: Club Sponsorship]
-
-forall x forall y
-((PaternalUncle(x, y) AND ClubMember(y)) -> Sponsor(x, RoboticsClub))
-
-
-[Registration Rules]
-
-[Rule 6: Passed Course Prerequisites]
-
-forall x forall c forall p
-((Passed(x, c) AND Prerequisite(p, c)) -> Passed(x, p))
-
-
-[Rule 7: AI311 Registration]
-
-forall x
-((Student(x) AND Passed(x, AI201) AND Passed(x, Math201))
- -> CanRegister(x, AI311))
-
-
-[Rule 8: Academic Advising]
-
-forall x
-(CanRegister(x, AI311) -> Eligible(x))
-
-
-============================================================
-END OF PUZZLE 2 KNOWLEDGE BASE
-============================================================
+# Registration
+(Passed(x, c) & Prerequisite(p, c)) ==> Passed(x, p)
+(Student(x) & Passed(x, AI201) & Passed(x, Math201)) ==> CanRegister(x, AI311)
+CanRegister(x, AI311) ==> Eligible(x)
