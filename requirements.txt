@@ -1,0 +1,7 @@
+numpy
+networkx
+sortedcontainers
+ipythonblocks
+notebook
+nbconvert
+ipykernel
