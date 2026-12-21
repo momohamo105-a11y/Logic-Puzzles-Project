@@ -24,22 +24,22 @@ Eligible(x)               person x is eligible for academic advising.
 2. CONSTANTS
 ============================================================
 
-mahmoud
-hassan
-karim
-ali
-sara
+Mahmoud
+Hassan
+Karim
+Ali
+Sara
 
-chatbot
-drone
-robotics_club
-python
-cpp
+Chatbot
+Drone
+RoboticsClub
+Python
+Cpp
 
-cs101
-ai201
-math201
-ai311
+CS101
+AI201
+Math201
+AI311
 
 
 ============================================================
@@ -48,40 +48,40 @@ ai311
 
 [Family Facts]
 
-Father(mahmoud, hassan)
-Father(mahmoud, karim)
-Father(hassan, ali)
-Father(karim, sara)
-Brother(hassan, karim)
+Father(Mahmoud, Hassan)
+Father(Mahmoud, Karim)
+Father(Hassan, Ali)
+Father(Karim, Sara)
+Brother(Hassan, Karim)
 
 
 [Robotics Club Facts]
 
-ClubMember(ali)
-ClubMember(sara)
+ClubMember(Ali)
+ClubMember(Sara)
 
-Project(chatbot)
-Project(drone)
+Project(Chatbot)
+Project(Drone)
 
-HasProject(robotics_club, chatbot)
-HasProject(robotics_club, drone)
+HasProject(RoboticsClub, Chatbot)
+HasProject(RoboticsClub, Drone)
 
-WorksOn(ali, drone)
-WorksOn(sara, chatbot)
+WorksOn(Ali, Drone)
+WorksOn(Sara, Chatbot)
 
 
 [Registration Facts]
 
-Student(ali)
-Student(sara)
+Student(Ali)
+Student(Sara)
 
-Passed(ali, ai201)
-Passed(ali, math201)
-Passed(sara, ai201)
+Passed(Ali, AI201)
+Passed(Ali, Math201)
+Passed(Sara, AI201)
 
-Prerequisite(cs101, ai201)
-Prerequisite(ai201, ai311)
-Prerequisite(math201, ai311)
+Prerequisite(CS101, AI201)
+Prerequisite(AI201, AI311)
+Prerequisite(Math201, AI311)
 
 
 ============================================================
@@ -107,19 +107,19 @@ forall x forall y forall z
 [Rule 3: Chatbot and Python]
 
 forall x
-(WorksOn(x, chatbot) -> Knows(x, python))
+(WorksOn(x, Chatbot) -> Knows(x, Python))
 
 
 [Rule 4: Drone and C++]
 
 forall x
-(WorksOn(x, drone) -> Knows(x, cpp))
+(WorksOn(x, Drone) -> Knows(x, Cpp))
 
 
 [Rule 5: Club Sponsorship]
 
 forall x forall y
-((PaternalUncle(x, y) AND ClubMember(y)) -> Sponsor(x, robotics_club))
+((PaternalUncle(x, y) AND ClubMember(y)) -> Sponsor(x, RoboticsClub))
 
 
 [Registration Rules]
@@ -133,14 +133,14 @@ forall x forall c forall p
 [Rule 7: AI311 Registration]
 
 forall x
-((Student(x) AND Passed(x, ai201) AND Passed(x, math201))
- -> CanRegister(x, ai311))
+((Student(x) AND Passed(x, AI201) AND Passed(x, Math201))
+ -> CanRegister(x, AI311))
 
 
 [Rule 8: Academic Advising]
 
 forall x
-(CanRegister(x, ai311) -> Eligible(x))
+(CanRegister(x, AI311) -> Eligible(x))
 
 
 ============================================================
